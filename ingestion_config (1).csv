@@ -1,0 +1,4 @@
+sourcePath,folderPath,fileName
+customers.csv,customers,customers.csv
+products.csv,products,products.csv
+sales.csv,sales,sales.csv
