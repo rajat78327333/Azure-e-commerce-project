@@ -2,7 +2,7 @@
 
 An end-to-end data engineering project built with **Azure Data Factory (ADF), Azure Data Lake Storage Gen2 (ADLS Gen2), Azure Databricks, PySpark, and Delta Lake**. The project uses public CSV files stored in GitHub as its source and follows the **Medallion Architecture (Bronze, Silver, Gold)**.
 
-> **Project status:** Bronze ingestion is implemented. Silver processing and Delta outputs have been created. ADF failure-alert workflow and a daily schedule trigger have been configured/in progress; final validation and publishing still need to be confirmed. Gold and Power BI are planned next.
+> **Project status:** Bronze ingestion is implemented. Silver processing and Delta outputs have been created. ADF failure-alert workflow and a daily schedule trigger have been configured ; Gold and Power BI are planned next.
 
 ---
 
@@ -123,7 +123,6 @@ silver/
     └── part-*.parquet
 ```
 
-**Note:** Seeing `_delta_log` and Parquet part files is expected. Delta Lake stores table data in Parquet files and maintains transaction information in the `_delta_log` directory.
 
 ### Example: Read a Silver Delta table
 
@@ -141,7 +140,7 @@ Equivalent paths can be used for `products` and `sales`.
 
 ---
 
-## 5. ADF Failure Notification — Configured, Validation Pending
+## 5. ADF Failure Notification 
 
 A failure-notification workflow has been set up using **Azure Logic Apps** and **Outlook**.
 
@@ -169,11 +168,11 @@ MARK_PIPELINE_AS_FAILED
 
 The final end-to-end test, including confirming email delivery and published ADF changes, should be completed before describing this feature as production-validated.
 
-**Security:** Do not commit the Logic App HTTP trigger URL, access keys, passwords, connection strings, or other credentials to GitHub. Store secrets securely and use secure inputs/outputs where appropriate.
+
 
 ---
 
-## 6. Schedule Trigger — Created, Attachment/Publish to Verify
+## 6. Schedule Trigger — Created
 
 A daily ADF schedule trigger has been configured:
 
@@ -215,42 +214,6 @@ Power BI will be connected to the Gold layer after Gold datasets are implemented
 
 ---
 
-## 9. Repository Structure
-
-A suggested GitHub repository structure is:
-
-```text
-azure-ecommerce-data-engineering/
-│
-├── README.md
-│
-├── adf/
-│   ├── pipelines/
-│   ├── datasets/
-│   ├── linkedServices/
-│   └── triggers/
-│
-├── databricks/
-│   ├── notebooks/
-│   │   ├── 01_bronze_to_silver_customers.py
-│   │   ├── 02_bronze_to_silver_products.py
-│   │   └── 03_bronze_to_silver_sales.py
-│   └── README.md
-│
-├── metadata/
-│   └── ingestion_metadata.csv
-│
-├── docs/
-│   ├── architecture.png
-│   └── screenshots/
-│
-├── powerbi/
-│   └── reports/
-│
-└── .gitignore
-```
-
-Only add files and folders that actually exist. Export ADF JSON definitions and add the Databricks notebooks/scripts that you wrote. Do not upload live credentials or environment-specific secrets.
 
 ---
 
@@ -269,48 +232,6 @@ Exact linked-service settings, storage account names, and environment-specific v
 
 ---
 
-## 11. Validation Checklist
-
-- [ ] Confirm all three source CSV files are copied to the correct Bronze paths.
-- [ ] Confirm the metadata-driven pipeline handles each configured file.
-- [ ] Validate Silver schemas and row counts against the source/Bronze data.
-- [ ] Check duplicate and null-handling rules against the project requirements.
-- [ ] Confirm Silver Delta tables can be read successfully.
-- [ ] Test a controlled pipeline failure and verify the Outlook alert arrives.
-- [ ] Confirm `TR_ECOMMERCE_DAILY` is attached, published, activated, and runs at the intended time.
-- [ ] Implement and validate Gold datasets.
-- [ ] Build and validate Power BI reports.
-
----
-
-## 12. What to Add to This GitHub Repository
-
-To make the repository useful to reviewers and interviewers, add:
-
-1. **ADF exported JSON** — pipelines, datasets, linked services (with secrets removed), and triggers.
-2. **Databricks notebooks or `.py` files** — the actual PySpark transformations used for each dataset.
-3. **Metadata configuration** — the metadata CSV used by the Lookup/ForEach pipeline, with no secrets.
-4. **Architecture diagram** — a clear diagram of GitHub → ADF → Bronze → Databricks → Silver → Gold → Power BI.
-5. **Screenshots** — successful ADF pipeline run, Bronze folders, Silver Delta tables, and the failure-alert test (hide email addresses, URLs, IDs, and secrets).
-6. **Data dictionary** — column names, data types, descriptions, and primary/business keys for each dataset.
-7. **Data quality documentation** — the rules used for nulls, duplicates, invalid values, and schema changes.
-8. **`.gitignore`** — exclude local configuration, credentials, temporary files, and personal environment files.
-9. **License** — add one if you want others to reuse the repository; choose a license whose terms you understand.
-
-### Important GitHub security rules
-
-Never commit:
-
-- Azure account keys or SAS tokens
-- Client secrets, passwords, or access tokens
-- Logic App HTTP trigger URLs
-- Databricks tokens
-- Connection strings containing credentials
-- Personal or production data that you are not authorized to publish
-
-Use placeholders in examples, such as `<AZURE_STORAGE_ACCOUNT>` and `<LOGIC_APP_URL>`, and keep real values in secure configuration.
-
----
 
 ## Current Project Status
 
